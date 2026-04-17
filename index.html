@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colour - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff7ed;
+            color: #431407;
+            /* Base font size set to 14pt */
+            font-size: 14pt;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #ffedd5;
+        }
+
+        .btn-action {
+            background-color: #ea580c;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            font-size: 11pt;
+        }
+
+        .btn-action:hover {
+            background-color: #c2410c;
+            transform: translateY(-2px);
+        }
+
+        .marker {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        .tick { color: #10b981; }
+        .cross { color: #ef4444; }
+
+        .input-text {
+            border-bottom: 2px solid #fdba74;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-weight: 600;
+            color: #9a3412;
+            padding: 4px 5px;
+            font-size: 12pt;
+        }
+
+        .feedback-note {
+            display: none;
+            font-size: 11pt;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff7ed;
+            border-left: 4px solid #ea580c;
+        }
+
+        h1 { font-size: 3.5rem !important; }
+        h2 { font-size: 1.8rem !important; color: #7c2d12; }
+        h4 { font-size: 1.2rem !important; font-weight: 700; }
+
+        .ray-line { stroke-width: 2.5; stroke-linecap: round; transition: all 0.3s ease; }
+        
+        .drop-zone {
+            min-height: 40px;
+            border: 2px dashed #fdba74;
+            border-radius: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            background: #fffaf5;
+            min-width: 120px;
+            vertical-align: middle;
+            margin: 0 4px;
+        }
+
+        .drag-item {
+            background: white;
+            border: 1px solid #ea580c;
+            padding: 2px 8px;
+            border-radius: 0.5rem;
+            cursor: grab;
+            font-size: 10pt;
+            font-weight: 600;
+            margin: 4px;
+            display: inline-block;
+            color: black;
+        }
+
+        .prism { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+        
+        .spectrum-red { stroke: #ef4444; }
+        .spectrum-orange { stroke: #f97316; }
+        .spectrum-yellow { stroke: #eab308; }
+        .spectrum-green { stroke: #22c55e; }
+        .spectrum-blue { stroke: #3b82f6; }
+        .spectrum-indigo { stroke: #6366f1; }
+        .spectrum-violet { stroke: #a855f7; }
+
+        .btn-toggle {
+            background: #334155;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 10pt;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .btn-toggle.active-red { background: #ef4444; }
+        .btn-toggle.active-green { background: #22c55e; }
+        .btn-toggle.active-blue { background: #3b82f6; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <marker id="ray-arrow-white" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#ffffff" />
+            </marker>
+            <marker id="ray-arrow-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#ef4444" />
+            </marker>
+        </defs>
+    </svg>
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="font-extrabold text-orange-900 mb-2 tracking-tighter uppercase">Colour</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-orange-600">
+                <span>Dispersion</span> • <span>Spectrum</span> • <span>Primary Colours</span> • <span>Filtering</span>
+            </div>
+        </header>
+
+        <!-- Section 1: Dispersion -->
+        <section class="card border-l-8 border-orange-500">
+            <h2 class="font-bold mb-4 underline decoration-orange-100 underline-offset-8">1. Dispersion of Light</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <p>When white light passes through a glass prism, it is <b>refracted</b>. Each colour in white light refracts by a different amount, causing it to <b>split</b>.</p>
+                    
+                    <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100 shadow-sm">
+                        <h4 class="text-orange-900 text-xs mb-4 uppercase">Dispersion Task</h4>
+                        <p class="text-sm leading-relaxed">
+                            When white light enters a glass prism it is <span class="drop-zone" id="dz-1"></span> which <span class="drop-zone" id="dz-2"></span> it into the different colour <span class="drop-zone" id="dz-3"></span>. This is known as <span class="drop-zone" id="dz-4"></span>.
+                        </p>
+                        <div id="dispersion-source" class="mt-4 p-2 bg-white rounded-lg border border-orange-200">
+                            <div class="drag-item" draggable="true" id="term-refr">refracted</div>
+                            <div class="drag-item" draggable="true" id="term-split">splits</div>
+                            <div class="drag-item" draggable="true" id="term-spec">spectrum</div>
+                            <div class="drag-item" draggable="true" id="term-disp">dispersion</div>
+                        </div>
+                        <button onclick="checkDispersion()" class="btn-action w-full mt-4">Check Summary</button>
+                        <div id="disp-fb" class="text-center font-bold text-xs h-4 mt-2"></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 p-8 rounded-3xl flex flex-col items-center">
+                    <h4 class="text-white text-[10px] uppercase mb-4 tracking-widest">Interactive Dispersion Lab</h4>
+                    <button onclick="toggleDispersion()" id="btn-dispersion" class="mb-6 btn-action !bg-slate-700 !py-1">Turn Light ON</button>
+                    <svg viewBox="0 0 240 160" class="w-full h-auto">
+                        <!-- Prism -->
+                        <polygon points="120,20 180,120 60,120" class="prism" />
+                        
+                        <!-- White Light Ray -->
+                        <line id="beam-in" x1="10" y1="90" x2="85" y2="75" stroke="white" stroke-width="3" marker-end="url(#ray-arrow-white)" opacity="0" class="transition-opacity duration-300" />
+                        
+                        <g id="spectrum-group" opacity="0" class="transition-opacity duration-500">
+                            <!-- Internal Refraction -->
+                            <line x1="85" y1="75" x2="130" y2="70" class="spectrum-red" stroke-width="1.5" />
+                            <line x1="85" y1="75" x2="140" y2="90" class="spectrum-violet" stroke-width="1.5" />
+
+                            <!-- Spectrum Output -->
+                            <path d="M130 70 L220 50" class="spectrum-red ray-line" />
+                            <path d="M132 75 L220 60" class="spectrum-orange ray-line" />
+                            <path d="M134 80 L220 70" class="spectrum-yellow ray-line" />
+                            <path d="M136 85 L220 80" class="spectrum-green ray-line" />
+                            <path d="M138 90 L220 90" class="spectrum-blue ray-line" />
+                            <path d="M140 95 L220 100" class="spectrum-indigo ray-line" />
+                            <path d="M142 100 L220 110" class="spectrum-violet ray-line" />
+
+                            <text x="225" y="52" fill="#ef4444" font-size="7" font-weight="bold">RED (Least refracted)</text>
+                            <text x="225" y="112" fill="#a855f7" font-size="7" font-weight="bold">VIOLET (Most refracted)</text>
+                        </g>
+                        <text x="5" y="110" fill="white" font-size="7" font-weight="bold">WHITE LIGHT</text>
+                    </svg>
+                    <p class="text-[10pt] text-slate-400 text-center mt-4 italic">Mnemonic: <b>ROYGBIV</b> (Richard Of York Gave Battle In Vain)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Seeing Colours -->
+        <section class="card border-t-8 border-orange-400 bg-orange-50/20">
+            <h2 class="font-bold mb-4 underline decoration-orange-100 underline-offset-8">2. Why do we see different colours?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p>We see an object's colour because it <b>reflects</b> that specific wavelength of light into our eyes and <b>absorbs</b> all other colours.</p>
+                    <div class="bg-white p-6 rounded-2xl border border-orange-200 shadow-sm">
+                        <h4 class="text-orange-900 text-xs mb-4 uppercase">Analysis Task</h4>
+                        <p class="text-sm font-bold mb-2">Describe why a shirt appears red using these keywords: <i>emitted, ray, absorbed, reflected</i>.</p>
+                        <textarea id="q-shirt" class="input-text h-24 text-xs font-normal" placeholder="The sun emits a ray..."></textarea>
+                        <button onclick="checkShirtAnswer()" class="btn-action w-full mt-4">Submit Explanation</button>
+                        <div id="shirt-fb" class="feedback-note">White light is <b>emitted</b> from a source. When the light <b>ray</b> hits the shirt, all colours are <b>absorbed</b> except for red, which is <b>reflected</b> into the eye.</div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border-2 border-orange-100 flex flex-col items-center">
+                    <h4 class="text-orange-900 text-[10px] uppercase mb-4 tracking-widest">Reflection Model: Red Object</h4>
+                    <svg viewBox="0 0 200 140" class="w-full">
+                        <!-- Shirt -->
+                        <path d="M60 40 L140 40 L160 60 L140 60 L140 120 L60 120 L60 60 L40 60 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" />
+                        
+                        <!-- Incoming White Light (Multicoloured rays) -->
+                        <g opacity="0.6">
+                            <line x1="10" y1="10" x2="70" y2="50" class="spectrum-red" stroke-width="1" />
+                            <line x1="15" y1="10" x2="75" y2="50" class="spectrum-green" stroke-width="1" />
+                            <line x1="20" y1="10" x2="80" y2="50" class="spectrum-blue" stroke-width="1" />
+                        </g>
+                        
+                        <!-- Outgoing Red Light -->
+                        <line x1="100" y1="80" x2="180" y2="30" class="spectrum-red" stroke-width="3" marker-end="url(#ray-arrow-red)" />
+                        
+                        <!-- Eye -->
+                        <circle cx="185" cy="25" r="8" fill="white" stroke="#1e293b" />
+                        <circle cx="188" cy="25" r="3" fill="#1e293b" />
+                        
+                        <text x="10" y="35" font-size="7" font-weight="bold">WHITE LIGHT IN</text>
+                        <text x="130" y="20" font-size="7" font-weight="bold" fill="#ef4444">RED LIGHT OUT</text>
+                        <text x="80" y="135" font-size="6" font-weight="bold" fill="#94a3b8">OTHERS ABSORBED</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Primary Colours Mixing -->
+        <section class="card border-t-8 border-blue-500">
+            <h2 class="font-bold mb-4 underline decoration-blue-100 underline-offset-8">3. Mixing Primary Colours</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <p>The primary colours of light are <b>Red, Green, and Blue</b>. Mixing them creates secondary colours.</p>
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <h4 class="text-blue-900 text-xs mb-4 uppercase">Mixing Lab</h4>
+                        <div class="grid grid-cols-1 gap-2 text-xs">
+                            <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                <span>Red + Green = </span>
+                                <select id="mix-rg" class="p-1 rounded border"><option value="">?</option><option value="y">Yellow</option><option value="m">Magenta</option><option value="c">Cyan</option></select>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                <span>Green + Blue = </span>
+                                <select id="mix-gb" class="p-1 rounded border"><option value="">?</option><option value="c">Cyan</option><option value="y">Yellow</option><option value="m">Magenta</option></select>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white rounded border">
+                                <span>Red + Blue = </span>
+                                <select id="mix-rb" class="p-1 rounded border"><option value="">?</option><option value="m">Magenta</option><option value="c">Cyan</option><option value="y">Yellow</option></select>
+                            </div>
+                        </div>
+                        <button onclick="checkMixing()" class="btn-action w-full mt-4">Verify Mixes</button>
+                        <div id="mixing-fb" class="text-center font-bold text-xs h-4 mt-2"></div>
+                    </div>
+                </div>
+                <div class="bg-black p-8 rounded-3xl flex flex-col items-center shadow-xl">
+                    <h4 class="text-white text-[10px] uppercase mb-6 tracking-widest text-center">Interactive Light Bench</h4>
+                    <div class="flex gap-2 mb-6">
+                        <button id="toggle-red" onclick="toggleLight('red')" class="btn-toggle active-red">RED</button>
+                        <button id="toggle-green" onclick="toggleLight('green')" class="btn-toggle active-green">GREEN</button>
+                        <button id="toggle-blue" onclick="toggleLight('blue')" class="btn-toggle active-blue">BLUE</button>
+                    </div>
+                    <svg viewBox="0 0 200 180" class="w-full h-auto">
+                        <!-- Additive Colour Circles -->
+                        <circle id="light-red" cx="100" cy="70" r="45" fill="#ff0000" style="mix-blend-mode: screen; transition: opacity 0.3s;" />
+                        <circle id="light-green" cx="75" cy="110" r="45" fill="#00ff00" style="mix-blend-mode: screen; transition: opacity 0.3s;" />
+                        <circle id="light-blue" cx="125" cy="110" r="45" fill="#0000ff" style="mix-blend-mode: screen; transition: opacity 0.3s;" />
+                        
+                        <!-- Labels only show when areas overlap -->
+                        <text x="100" y="50" fill="white" font-size="8" text-anchor="middle" font-weight="bold">RED</text>
+                        <text x="60" y="130" fill="white" font-size="8" text-anchor="middle" font-weight="bold">GREEN</text>
+                        <text x="140" y="130" fill="white" font-size="8" text-anchor="middle" font-weight="bold">BLUE</text>
+                    </svg>
+                    <p class="text-[9pt] text-slate-400 mt-2">Toggle switches to see additive combinations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Colour Filters -->
+        <section class="card border-t-8 border-purple-500">
+            <h2 class="font-bold mb-4 underline decoration-purple-100 underline-offset-8">4. Colour Filters</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p>A filter <b>transmits</b> certain colours while <b>absorbing</b> others.</p>
+                    <div class="p-4 bg-purple-50 rounded-xl border border-purple-100 text-sm space-y-2">
+                        <p>• <b>Primary Filter:</b> Transmits only its own colour.</p>
+                        <p>• <b>Secondary Filter:</b> Transmits the two primary colours used to make it.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border shadow-sm">
+                        <h4 class="text-purple-900 text-xs mb-3 uppercase">Filter Simulator</h4>
+                        <div class="flex gap-2">
+                            <button onclick="setFilter('none')" class="flex-1 py-1 rounded bg-slate-200 text-[10px] font-bold">NONE</button>
+                            <button onclick="setFilter('red')" class="flex-1 py-1 rounded bg-red-500 text-white text-[10px] font-bold">RED</button>
+                            <button onclick="setFilter('blue')" class="flex-1 py-1 rounded bg-blue-500 text-white text-[10px] font-bold">BLUE</button>
+                            <button onclick="setFilter('yellow')" class="flex-1 py-1 rounded bg-yellow-400 text-black text-[10px] font-bold">YELLOW</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-3xl flex flex-col items-center">
+                    <svg viewBox="0 0 200 120" class="w-full h-auto">
+                        <rect x="10" y="30" width="10" height="60" fill="white" opacity="0.2" />
+                        <line x1="25" y1="40" x2="90" y2="40" class="spectrum-red" stroke-width="1.5" />
+                        <line x1="25" y1="50" x2="90" y2="50" class="spectrum-orange" stroke-width="1.5" />
+                        <line x1="25" y1="60" x2="90" y2="60" class="spectrum-yellow" stroke-width="1.5" />
+                        <line x1="25" y1="70" x2="90" y2="70" class="spectrum-green" stroke-width="1.5" />
+                        <line x1="25" y1="80" x2="90" y2="80" class="spectrum-blue" stroke-width="1.5" />
+                        <rect id="filter-block" x="90" y="20" width="10" height="80" fill="transparent" stroke="white" stroke-dasharray="2" />
+                        <line id="tr-red" x1="100" y1="40" x2="180" y2="40" class="spectrum-red" stroke-width="1.5" visibility="visible" marker-end="url(#ray-arrow-red)" />
+                        <line id="tr-orange" x1="100" y1="50" x2="180" y2="50" class="spectrum-orange" stroke-width="1.5" visibility="visible" />
+                        <line id="tr-yellow" x1="100" y1="60" x2="180" y2="60" class="spectrum-yellow" stroke-width="1.5" visibility="visible" />
+                        <line id="tr-green" x1="100" y1="70" x2="180" y2="70" class="spectrum-green" stroke-width="1.5" visibility="visible" />
+                        <line id="tr-blue" x1="100" y1="80" x2="180" y2="80" class="spectrum-blue" stroke-width="1.5" visibility="visible" />
+                        <text x="15" y="110" fill="white" font-size="7" font-weight="bold">WHITE LIGHT SOURCE</text>
+                        <text id="filter-label" x="95" y="15" fill="white" font-size="7" text-anchor="middle" font-weight="bold">NO FILTER</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Plenary Assessment -->
+        <section class="card bg-orange-950 text-white">
+            <h2 class="text-orange-400 font-extrabold mb-8 text-center uppercase tracking-tighter">Summary Assessment</h2>
+            <div id="plenary-container" class="max-w-4xl mx-auto space-y-2 text-xs"></div>
+            <div class="text-center mt-10">
+                <button onclick="markPlenary()" class="btn-action bg-white !text-orange-950 px-16 py-4 text-xl font-extrabold uppercase hover:bg-orange-50 shadow-xl">Submit Assessment</button>
+                <div id="plenary-result" class="mt-6 text-2xl font-bold text-orange-400 h-10"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="py-12 text-center text-orange-900 text-xs uppercase tracking-widest border-t border-orange-200 mt-10">
+        <p>© 2026 Science Mastery Series • Wave Module 5 • Colour</p>
+    </footer>
+
+    <script>
+        // --- Dispersion Controls ---
+        let dispersionOn = false;
+        function toggleDispersion() {
+            dispersionOn = !dispersionOn;
+            document.getElementById('beam-in').style.opacity = dispersionOn ? "1" : "0";
+            document.getElementById('spectrum-group').style.opacity = dispersionOn ? "1" : "0";
+            document.getElementById('btn-dispersion').innerText = dispersionOn ? "Turn Light OFF" : "Turn Light ON";
+            document.getElementById('btn-dispersion').classList.toggle('!bg-red-600', dispersionOn);
+        }
+
+        // --- Mixing Controls ---
+        const lights = { red: true, green: true, blue: true };
+        function toggleLight(color) {
+            lights[color] = !lights[color];
+            const el = document.getElementById(`light-${color}`);
+            const btn = document.getElementById(`toggle-${color}`);
+            el.style.opacity = lights[color] ? "1" : "0";
+            btn.classList.toggle(`active-${color}`, lights[color]);
+        }
+
+        // --- Section 1 Dispersion Drag-and-Drop ---
+        let draggedItem = null;
+        function initDragEvents() {
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.addEventListener('dragstart', () => { draggedItem = item; item.style.opacity = '0.5'; });
+                item.addEventListener('dragend', () => { draggedItem = null; item.style.opacity = '1'; });
+            });
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', e => e.preventDefault());
+                zone.addEventListener('drop', () => {
+                    if (draggedItem) {
+                        const sourceContainer = document.getElementById('dispersion-source');
+                        if (zone.children.length > 0 && sourceContainer) {
+                            sourceContainer.appendChild(zone.children[0]);
+                        }
+                        zone.appendChild(draggedItem);
+                    }
+                });
+            });
+        }
+
+        function checkDispersion() {
+            const sol = { 'dz-1':'term-refr', 'dz-2':'term-split', 'dz-3':'term-spec', 'dz-4':'term-disp' };
+            let score = 0;
+            for (let id in sol) {
+                const zone = document.getElementById(id);
+                if (zone.children.length > 0 && zone.children[0].id === sol[id]) {
+                    score++;
+                    zone.style.borderColor = '#10b981';
+                } else {
+                    zone.style.borderColor = '#ef4444';
+                }
+            }
+            const fb = document.getElementById('disp-fb');
+            fb.innerText = score === 4 ? "✓ Dispersion concept mastered!" : "✗ Check the sequence.";
+            fb.style.color = score === 4 ? "#10b981" : "#ef4444";
+        }
+
+        function checkShirtAnswer() {
+            const val = document.getElementById('q-shirt').value.toLowerCase();
+            const keywords = ['emitted', 'ray', 'absorbed', 'reflected'];
+            const count = keywords.filter(k => val.includes(k)).length;
+            const fb = document.getElementById('shirt-fb');
+            fb.style.display = 'block';
+            if (count >= 3) {
+                fb.innerHTML = "✓ Great explanation! You used the correct terms.";
+                fb.style.borderColor = "#10b981";
+            } else {
+                fb.innerHTML = "✗ Try to include: Emitted, Ray, Absorbed, and Reflected.";
+                fb.style.borderColor = "#ea580c";
+            }
+        }
+
+        function checkMixing() {
+            const rg = document.getElementById('mix-rg').value === 'y';
+            const gb = document.getElementById('mix-gb').value === 'c';
+            const rb = document.getElementById('mix-rb').value === 'm';
+            const fb = document.getElementById('mixing-fb');
+            if(rg && gb && rb) {
+                fb.innerText = "✓ Perfect light mixing!"; fb.style.color = "#10b981";
+            } else {
+                fb.innerText = "✗ Review primary and secondary combinations."; fb.style.color = "#ef4444";
+            }
+        }
+
+        function setFilter(type) {
+            const block = document.getElementById('filter-block');
+            const label = document.getElementById('filter-label');
+            const rays = {
+                red: document.getElementById('tr-red'),
+                orange: document.getElementById('tr-orange'),
+                yellow: document.getElementById('tr-yellow'),
+                green: document.getElementById('tr-green'),
+                blue: document.getElementById('tr-blue')
+            };
+
+            Object.values(rays).forEach(r => r.setAttribute('visibility', 'hidden'));
+            block.setAttribute('fill', 'transparent');
+            block.setAttribute('stroke-dasharray', '2');
+
+            if (type === 'none') {
+                Object.values(rays).forEach(r => r.setAttribute('visibility', 'visible'));
+                label.innerText = "NO FILTER";
+                label.style.color = "white";
+            } else if (type === 'red') {
+                rays.red.setAttribute('visibility', 'visible');
+                block.setAttribute('fill', '#ef4444');
+                block.setAttribute('stroke-dasharray', '0');
+                label.innerText = "RED FILTER";
+                label.style.color = "#ef4444";
+            } else if (type === 'blue') {
+                rays.blue.setAttribute('visibility', 'visible');
+                block.setAttribute('fill', '#3b82f6');
+                block.setAttribute('stroke-dasharray', '0');
+                label.innerText = "BLUE FILTER";
+                label.style.color = "#3b82f6";
+            } else if (type === 'yellow') {
+                rays.red.setAttribute('visibility', 'visible');
+                rays.green.setAttribute('visibility', 'visible');
+                block.setAttribute('fill', '#eab308');
+                block.setAttribute('stroke-dasharray', '0');
+                label.innerText = "YELLOW FILTER (R+G)";
+                label.style.color = "#eab308";
+            }
+        }
+
+        const plenaryData = [
+            { q: "Dispersion is the splitting of white light into a spectrum.", a: "t" },
+            { q: "When white light is dispersed, red light is refracted the most.", a: "f" },
+            { q: "Violet light has a shorter wavelength than red light.", a: "t" },
+            { q: "Rainbows are produced when light is refracted by rain droplets.", a: "t" },
+            { q: "Cyan is a primary colour of light.", a: "f" },
+            { q: "Yellow light is a combination of red and green light.", a: "t" },
+            { q: "Magenta is a combination of blue and green light.", a: "f" },
+            { q: "Dark (black) objects absorb all colours in white light.", a: "t" },
+            { q: "A red shirt absorbs red light and reflects others.", a: "f" },
+            { q: "A blue filter transmits blue light and absorbs others.", a: "t" }
+        ];
+
+        const container = document.getElementById('plenary-container');
+        plenaryData.forEach((item, i) => {
+            container.innerHTML += `
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded border border-white/10">
+                    <span>${i+1}. ${item.q}</span>
+                    <select id="p${i}" class="bg-orange-900 text-white rounded p-1 border-orange-700">
+                        <option value="">?</option><option value="t">True</option><option value="f">False</option>
+                    </select>
+                </div>`;
+        });
+
+        function markPlenary() {
+            let score = 0;
+            plenaryData.forEach((item, i) => { if (document.getElementById('p' + i).value === item.a) score++; });
+            document.getElementById('plenary-result').innerText = `Final Score: ${score}/10`;
+        }
+
+        window.onload = () => { initDragEvents(); setFilter('none'); };
+    </script>
+</body>
+</html>
